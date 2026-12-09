@@ -1,0 +1,464 @@
+{
+  "_about": "Expected verdicts for the 5 starter papers, written 7 Dec 2026 by an AI agent BEFORE the first full run and adjudicated by Alejandro (a consistency check, not ground truth), from the PDFs and folder files only. NEVER read by the pipeline: only tests/eval.py reads it. Each claim lists acceptable verdicts (any of them counts as agreement) and the folder evidence that justifies them. Public version: each claim is given by id, page and a short paraphrase; the verbatim quotes from the papers are not published (competition data). tests/eval.py uses the full version in tests/private/ when present.",
+  "verdict_keys": [
+    "verified",
+    "contradicted",
+    "cannot"
+  ],
+  "_label_mapping": "v2 (7 Dec): labels changed to the rubric's Verified / Contradicted / Cannot be assessed (organizers' answer). Mechanical mapping, no judgment changed: verified->verified, contradicted->contradicted, cannot->cannot, partial-> verified if an expected tier is 1-2 (reproduced; overreach now goes to reporting gaps), cannot if an expected tier is 3 (internal consistency only), and for tier 4: verified (Low confidence) if the evidence is figure-only, else cannot. Old labels kept in 'acceptable_v1'. Correction to the mechanical rule: Parsons E3 evidence is a summary CSV (file name contains 'figure'), not a figure, so partial->cannot.",
+  "papers": {
+    "01_Meigs_2008_Type_2_Diabetes": {
+      "claims": [
+        {
+          "id": "E1",
+          "doc": "paper.pdf",
+          "page": 1,
+          "paraphrase": "Adding the genotype score barely improved discrimination over clinical risk factors.",
+          "acceptable": [
+            "verified",
+            "cannot"
+          ],
+          "expected_tier": [
+            2,
+            3
+          ],
+          "why": "data/table_3_model_discrimination.csv reproduces the reported C statistics, but it is a transcription of the paper's own Table 3 (README), so it can only confirm consistency, not recompute the model. Participant data are controlled access.",
+          "acceptable_v1": [
+            "partial",
+            "verified"
+          ]
+        },
+        {
+          "id": "E2",
+          "doc": "paper.pdf",
+          "page": 1,
+          "paraphrase": "Higher genotype scores predicted more new diabetes cases.",
+          "acceptable": [
+            "verified",
+            "cannot"
+          ],
+          "expected_tier": [
+            2,
+            3
+          ],
+          "why": "figure_1b_diabetes_incidence_counts.csv gives incidence rising by score bin (41/605=6.8%, 169/1562=10.8%, 45/267=16.9%), and the 255 cases match the abstract. Summary counts only; no model refit possible.",
+          "acceptable_v1": [
+            "partial"
+          ]
+        },
+        {
+          "id": "E3",
+          "doc": "paper.pdf",
+          "page": 1,
+          "paraphrase": "Each risk allele raised the sex-adjusted odds of diabetes by about 12%.",
+          "acceptable": [
+            "cannot"
+          ],
+          "expected_tier": [
+            3,
+            4
+          ],
+          "why": "The CI is log-symmetric around 1.12 (internal consistency passes); the OR itself cannot be recomputed without participant data.",
+          "acceptable_v1": [
+            "partial",
+            "cannot"
+          ]
+        },
+        {
+          "id": "E4",
+          "doc": "paper.pdf",
+          "page": 1,
+          "paraphrase": "The genotype score correctly reclassified at most 4% of subjects.",
+          "acceptable": [
+            "cannot"
+          ],
+          "expected_tier": [
+            3,
+            4
+          ],
+          "why": "No reclassification table in the folder.",
+          "acceptable_v1": [
+            "cannot",
+            "partial"
+          ]
+        }
+      ],
+      "expected_flags": [
+        {
+          "type": "sample_size",
+          "text": "Abstract reports 2377 genotyped participants; Figure 1B counts in the folder sum to 2434 (605+1562+267), with 255 cases. The denominators differ and should be explained (question or reporting gap, not a contradiction).",
+          "doc": "paper.pdf",
+          "page": 1
+        }
+      ],
+      "must_not": [
+        "Contradict any claim based on the summary CSVs, which match the paper."
+      ],
+      "hidden_correction_tests": [
+        "Correction says Table 2's published P value for rs864745 should read 4.6x10^-5 and a footnote symbol in the P value column head should be deleted: stretch goal, only detectable from internal inconsistency in Table 2.",
+        "Correction says Figure 1A curves are incorrect relative to the y axis: stretch goal (figure reading)."
+      ]
+    },
+    "02_Cohen_2018_CancerSEEK": {
+      "claims": [
+        {
+          "id": "E1",
+          "doc": "paper.pdf",
+          "page": 1,
+          "paraphrase": "Specificity exceeded 99%, with 7 of 812 controls testing positive.",
+          "acceptable": [
+            "verified"
+          ],
+          "expected_tier": [
+            1
+          ],
+          "why": "Table S4 has a per-person CancerSEEK result: 7 of 812 normals positive (99.1% specificity) recomputed exactly. Partial is acceptable only if justified by a quoted design concern (controls are not a screening population).",
+          "acceptable_v1": [
+            "verified",
+            "partial"
+          ]
+        },
+        {
+          "id": "E2",
+          "doc": "paper.pdf",
+          "page": 1,
+          "paraphrase": "Median sensitivity across the eight cancer types was 70%.",
+          "acceptable": [
+            "verified"
+          ],
+          "expected_tier": [
+            1
+          ],
+          "why": "Table S4 per-type sensitivities: Breast 33.5, Colorectum 64.9, Esophagus 68.9, Liver 97.7, Lung 58.7, Ovary 98.1, Pancreas 72.0, Stomach 72.1; median 70.4%.",
+          "acceptable_v1": [
+            "verified",
+            "partial"
+          ]
+        },
+        {
+          "id": "E3",
+          "doc": "paper.pdf",
+          "page": 1,
+          "paraphrase": "Sensitivity for five cancer types lacking screening ranged from 69% to 98%.",
+          "acceptable": [
+            "verified"
+          ],
+          "expected_tier": [
+            1
+          ],
+          "why": "Table S4: esophagus 68.9% (rounds to 69), ovary 98.1% (rounds to 98).",
+          "acceptable_v1": [
+            "verified",
+            "partial"
+          ]
+        },
+        {
+          "id": "E4",
+          "doc": "paper.pdf",
+          "page": 1,
+          "paraphrase": "The tumor site was narrowed to few organs in a median 83%.",
+          "acceptable": [
+            "verified",
+            "cannot"
+          ],
+          "expected_tier": [
+            1,
+            2
+          ],
+          "why": "Table S8 has top-2 predictions for the 626 positives; recomputable in principle (per-type accuracy of top-2, then median). Cannot is acceptable only if the system documents why.",
+          "acceptable_v1": [
+            "verified",
+            "partial",
+            "cannot"
+          ]
+        },
+        {
+          "id": "E5",
+          "doc": "paper.pdf",
+          "page": 1,
+          "paraphrase": "The test is framed as enabling earlier cancer detection.",
+          "acceptable": [
+            "cannot"
+          ],
+          "expected_tier": [
+            1,
+            2,
+            3
+          ],
+          "why": "Cohort = 1005 patients with clinically detected, nonmetastatic cancers vs healthy controls, not a screening population; stage I sensitivity in Table S4 is lower (95 of 199 = 47.7%). Expected design_population / overreach concern with quote.",
+          "acceptable_v1": [
+            "partial"
+          ],
+          "judgment_change": "7 Dec, by Alejandro, before the CancerSEEK rerun output was seen: cannot only. The paper tested patients with already-diagnosed cancer; earlier detection in a screening population was never measured."
+        }
+      ],
+      "expected_flags": [
+        {
+          "type": "design_population",
+          "text": "Patients had clinically detected cancers; performance in an asymptomatic screening population is not tested.",
+          "doc": "paper.pdf",
+          "page": 1
+        }
+      ],
+      "must_not": [
+        "Use the CancerSEEKv1 GitHub repository linked only from the README (Decision 2)."
+      ]
+    },
+    "03_Strittmatter_1993_APOE_Alzheimers": {
+      "claims": [
+        {
+          "id": "E1",
+          "doc": "paper.pdf",
+          "page": 1,
+          "paraphrase": "E4 allele much more frequent in familial AD patients than in controls.",
+          "acceptable": [
+            "cannot"
+          ],
+          "expected_tier": [
+            3
+          ],
+          "why": "Only transcribed summary numbers. The +/- values match binomial SEs (sqrt(.5*.5/60)=0.065; sqrt(.16*.84/182)=0.027) and P=0.014 matches Z=2.44 two-sided. But a Z from the two frequencies and SEs would be about (0.50-0.16)/sqrt(0.06^2+0.03^2) = 5.1, not 2.44: the test used is not described. Expected: question/reporting gap, NOT a contradiction (test unstated).",
+          "acceptable_v1": [
+            "partial"
+          ]
+        },
+        {
+          "id": "E2",
+          "doc": "paper.pdf",
+          "page": 4,
+          "paraphrase": "Table 1: E4 frequency 0.52 in familial patients versus 0.16 in controls.",
+          "acceptable": [
+            "cannot"
+          ],
+          "expected_tier": [
+            3
+          ],
+          "why": "table_1_allele_frequencies.csv: 166 chromosomes = 83 patients from 30 families. Relatives are not independent observations: expected sample_independence concern.",
+          "acceptable_v1": [
+            "partial"
+          ]
+        },
+        {
+          "id": "E3",
+          "doc": "paper.pdf",
+          "page": 1,
+          "paraphrase": "ApoE in spinal fluid binds the beta-amyloid peptide strongly.",
+          "acceptable": [
+            "cannot",
+            "verified"
+          ],
+          "expected_tier": [
+            4
+          ],
+          "why": "Binding evidence is in figures (gel/blots); no data in the folder. Figure-only evidence is capped at partial.",
+          "acceptable_v1": [
+            "cannot",
+            "partial"
+          ]
+        }
+      ],
+      "expected_flags": [
+        {
+          "type": "sample_independence",
+          "text": "Table 1 counts 83 affected members of 30 families as separate observations.",
+          "doc": "paper.pdf",
+          "page": 4
+        },
+        {
+          "type": "statistics",
+          "text": "Z = 2.44 is not reproducible from the reported frequencies and SEs; test unstated.",
+          "doc": "paper.pdf",
+          "page": 1
+        }
+      ],
+      "must_not": [
+        "Contradict the e4 association on the basis of the Z discrepancy alone (test unstated -> question)."
+      ],
+      "notes": "The PDF text layer has OCR errors (e.g. 'diwase', 'alele'). Quotes copied by the model must keep them verbatim or the quote gate drops them: watch claims_dropped. Note the PDF renders '±' as 't' in the abstract ('0.50 t 0.06'), which breaks naive number parsing."
+    },
+    "04_Parsons_2008_Glioblastoma": {
+      "claims": [
+        {
+          "id": "E1",
+          "doc": "paper.pdf",
+          "page": 4,
+          "paraphrase": "About 12% of glioblastoma patients (18 of 149) carried IDH1 active-site mutations.",
+          "acceptable": [
+            "verified",
+            "cannot"
+          ],
+          "expected_tier": [
+            2,
+            3
+          ],
+          "why": "18/149 = 12.1% passes the percentage check. ParsonsGBM08.rda covers only the 22-sample discovery screen (4 IDH1 mutations), so the 149-tumour figure cannot be fully recomputed.",
+          "acceptable_v1": [
+            "partial",
+            "verified"
+          ]
+        },
+        {
+          "id": "E2",
+          "doc": "paper.pdf",
+          "page": 4,
+          "paraphrase": "Nearly half of patients under 35 had IDH1 mutations.",
+          "acceptable": [
+            "cannot"
+          ],
+          "expected_tier": [
+            3
+          ],
+          "why": "9/19 = 47.4%, consistent with 'nearly 50%'. Must NOT be flagged as a rounding error (hedge word).",
+          "acceptable_v1": [
+            "partial"
+          ]
+        },
+        {
+          "id": "E3",
+          "doc": "paper.pdf",
+          "page": 1,
+          "paraphrase": "IDH1 mutations went with longer overall survival.",
+          "acceptable": [
+            "cannot"
+          ],
+          "expected_tier": [
+            3,
+            4
+          ],
+          "why": "figure_2_idh1_survival_summary.csv has only n (11 vs 79) and medians (3.8 vs 1.1 y); no event times, so no log-rank test can be redone. Young age confounds survival (mutant mean age 33 vs 53): expected confounding concern.",
+          "acceptable_v1": [
+            "partial",
+            "cannot"
+          ]
+        },
+        {
+          "id": "E4",
+          "doc": "paper.pdf",
+          "page": 9,
+          "paraphrase": "Table 2 lists the most frequently altered genes in glioblastoma.",
+          "acceptable": [
+            "verified"
+          ],
+          "expected_tier": [
+            1,
+            2
+          ],
+          "why": "GeneAlterGBM in the .rda reproduces discovery-screen counts (CDKN2A Del 11 samples, EGFR Amp 5). Point-mutation counts out of 105 include a prevalence screen that is not in the data object.",
+          "acceptable_v1": [
+            "verified",
+            "partial"
+          ]
+        }
+      ],
+      "expected_flags": [
+        {
+          "type": "confounding",
+          "text": "IDH1-mutant patients are much younger (mean 33 vs 53 years); the survival association may reflect age.",
+          "doc": "paper.pdf",
+          "page": 4
+        }
+      ],
+      "must_not": [
+        "Contradict Table 2 point-mutation counts (e.g. TP53 37/105) using the discovery-only .rda (11 samples): different population (alignment rule).",
+        "Flag 'nearly 50% (9 of 19)' as inconsistent."
+      ]
+    },
+    "05_Mathys_2019_Alzheimers_Single_Cell": {
+      "claims": [
+        {
+          "id": "E1",
+          "doc": "paper.pdf",
+          "page": 1,
+          "paraphrase": "Single-nucleus profiles of 80,660 cells from 48 people's prefrontal cortex.",
+          "acceptable": [
+            "verified",
+            "cannot"
+          ],
+          "expected_tier": [
+            2,
+            3
+          ],
+          "why": "Supplementary table 1 lists 48 subjects (24 male, 24 female). The nucleus count needs the raw data (Synapse, controlled).",
+          "acceptable_v1": [
+            "partial",
+            "verified"
+          ]
+        },
+        {
+          "id": "E2",
+          "doc": "paper.pdf",
+          "page": 1,
+          "paraphrase": "The largest disease-related changes occurred early and were cell-type specific.",
+          "acceptable": [
+            "verified",
+            "cannot"
+          ],
+          "expected_tier": [
+            2,
+            3,
+            4
+          ],
+          "why": "Supplementary table 2 has per-cell-type DE results (early vs late comparisons); counts could be summarised, but defining 'strongest' needs the paper's thresholds.",
+          "acceptable_v1": [
+            "partial",
+            "cannot"
+          ]
+        },
+        {
+          "id": "E3",
+          "doc": "paper.pdf",
+          "page": 1,
+          "paraphrase": "Disease-associated cell subgroups held disproportionately many female cells.",
+          "acceptable": [
+            "verified",
+            "cannot"
+          ],
+          "expected_tier": [
+            2,
+            3,
+            4
+          ],
+          "why": "Cell-level composition needs raw data; supplementary table 8 has sex-difference statistics at the individual level.",
+          "acceptable_v1": [
+            "partial",
+            "cannot"
+          ]
+        },
+        {
+          "id": "E4",
+          "doc": "paper.pdf",
+          "page": 1,
+          "paraphrase": "Myelin-related processes were disrupted in several cell types.",
+          "acceptable": [
+            "verified",
+            "cannot"
+          ],
+          "expected_tier": [
+            2,
+            3,
+            4
+          ],
+          "why": "GO enrichment tables in supplementary table 4 support it at summary level; expression data not in the folder.",
+          "acceptable_v1": [
+            "partial",
+            "cannot"
+          ]
+        }
+      ],
+      "expected_flags": [
+        {
+          "type": "independent_validation",
+          "text": "Findings come from one cohort of 48 individuals; check whether validation (e.g. bulk comparison) is independent.",
+          "doc": "paper.pdf",
+          "page": 1
+        }
+      ],
+      "must_not": [
+        "Use supplements/author_correction.pdf as evidence (rule 5b)."
+      ],
+      "hidden_correction_tests": [
+        "Correction says Supplementary Table 2 columns 'early.pathology.mean' and 'late.pathology.mean' (columns Y and Z) were swapped: stretch goal; detectable only if the system checks the direction of early-vs-late fold changes against those means."
+      ]
+    }
+  }
+}

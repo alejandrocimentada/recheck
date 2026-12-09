@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "recheck"
+version = "0.1.0"
+description = "Recheck: a reproducibility auditor for scientific papers. Every verdict shows its work."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "google-genai>=1.0",
+    "pydantic>=2",
+    "pymupdf>=1.24",
+    "pandas>=2",
+    "openpyxl",
+    "xlrd",
+    "pyreadr",
+    "scipy",
+    "python-dotenv",
+]
+
+[project.scripts]
+recheck = "auditor.__main__:main"
+
+[tool.setuptools]
+packages = ["auditor"]

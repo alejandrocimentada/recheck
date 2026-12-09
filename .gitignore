@@ -1,0 +1,47 @@
+# Competition data: the rules forbid sharing it. Never commit.
+starter/
+papers/
+*.pdf
+*.zip
+
+# Secrets
+.env
+.env.*
+
+# Run outputs and local env
+outputs/
+test_outputs/
+runs/
+.venv/
+__pycache__/
+*.pyc
+
+# Competition text copied from Kaggle (summarised in docs/00-brief.md)
+docs/kaggle-*.md
+
+# Never commit papers or data files
+*.xlsx
+*.xls
+*.rda
+*.rds
+*.RData
+tests/expected.json.bak
+
+# Full reference files with verbatim quotes from the competition papers (eval only; never published)
+tests/private/
+
+# Personal working notes (contain personal data)
+docs/hackathon-builder-SKILL.md
+
+!.env.example
+
+# Development cache of model answers (never committed)
+.cache/
+
+# Local demo script (sets the ZenMux test settings)
+recheck_demo.ps1
+recheck_env.ps1
+
+# Build metadata from pip install -e .
+*.egg-info/
+build/

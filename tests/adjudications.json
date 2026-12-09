@@ -1,0 +1,393 @@
+{
+  "about": "Unmatched expected/extracted claim pairs for human review. Set decision to 'same_claim' or 'different_claim' with a reason, your name and the date. Never edited to fit an output. Public version: claims are given by id, page and a short paraphrase, and the pair key is hashed; the verbatim text is in tests/private/ (not published).",
+  "items": [
+    {
+      "id": "A1",
+      "paper": "02_Cohen_2018_CancerSEEK",
+      "expected_id": "E5",
+      "expected_paraphrase": "The test is framed as enabling earlier cancer detection.",
+      "expected_acceptable": [
+        "cannot"
+      ],
+      "extracted_claim_id": "C6",
+      "extracted_paraphrase": "The test finds fairly early cancers and locates their organ of origin.",
+      "extracted_page": 1,
+      "similarity": 0.19,
+      "verdict_in_run": "cannot",
+      "seen_in_run": "outputs/cmp_claude4",
+      "pair_key": "sha256:9210f802c12c9760",
+      "status": "decided",
+      "decision": "same_claim",
+      "reason": "Both state the test detects relatively early cancers; same finding, same population.",
+      "decided_by": "Alejandro",
+      "decided_on": "2026-12-08"
+    },
+    {
+      "id": "A2",
+      "paper": "03_Strittmatter_1993_APOE_Alzheimers",
+      "expected_id": "E2",
+      "expected_paraphrase": "Table 1: E4 frequency 0.52 in familial patients versus 0.16 in controls.",
+      "expected_acceptable": [
+        "cannot"
+      ],
+      "extracted_claim_id": "C4",
+      "extracted_paraphrase": "E4 frequency 0.50 in 30 unrelated familial patients, 0.16 in controls.",
+      "extracted_page": 1,
+      "similarity": 0.2,
+      "verdict_in_run": "cannot",
+      "seen_in_run": "outputs/claude_all5",
+      "pair_key": "sha256:85670df9469f2d39",
+      "status": "decided",
+      "decision": "different_claim",
+      "reason": "C4 is the 30 randomly chosen patients from different families (0.50), not Table 1's familial AD patients (0.52); different population.",
+      "decided_by": "Alejandro",
+      "decided_on": "2026-12-08"
+    },
+    {
+      "id": "A3",
+      "paper": "04_Parsons_2008_Glioblastoma",
+      "expected_id": "E4",
+      "expected_paraphrase": "Table 2 lists the most frequently altered genes in glioblastoma.",
+      "expected_acceptable": [
+        "verified"
+      ],
+      "extracted_claim_id": "C1",
+      "extracted_paraphrase": "IDH1 active-site mutations recur in 12% of glioblastoma patients.",
+      "extracted_page": 1,
+      "similarity": 0.06,
+      "verdict_in_run": "contradicted",
+      "seen_in_run": "outputs/claude_all5",
+      "pair_key": "sha256:1651000faccdfd84",
+      "status": "decided",
+      "decision": "different_claim",
+      "reason": "Different findings (matcher paired by weak word overlap).",
+      "decided_by": "Alejandro",
+      "decided_on": "2026-12-08"
+    },
+    {
+      "id": "A4",
+      "paper": "05_Mathys_2019_Alzheimers_Single_Cell",
+      "expected_id": "E1",
+      "expected_paraphrase": "Single-nucleus profiles of 80,660 cells from 48 people's prefrontal cortex.",
+      "expected_acceptable": [
+        "verified",
+        "cannot"
+      ],
+      "extracted_claim_id": "C8",
+      "extracted_paraphrase": "Disease-associated subpopulations held disproportionately many female cells.",
+      "extracted_page": 1,
+      "similarity": 0.13,
+      "verdict_in_run": "cannot",
+      "seen_in_run": "outputs/claude_all5",
+      "pair_key": "sha256:2e23e93f17530182",
+      "status": "decided",
+      "decision": "different_claim",
+      "reason": "Different findings (matcher paired by weak word overlap).",
+      "decided_by": "Alejandro",
+      "decided_on": "2026-12-08"
+    },
+    {
+      "id": "A5",
+      "paper": "05_Mathys_2019_Alzheimers_Single_Cell",
+      "expected_id": "E2",
+      "expected_paraphrase": "The largest disease-related changes occurred early and were cell-type specific.",
+      "expected_acceptable": [
+        "verified",
+        "cannot"
+      ],
+      "extracted_claim_id": "C8",
+      "extracted_paraphrase": "Disease-associated subpopulations held disproportionately many female cells.",
+      "extracted_page": 1,
+      "similarity": 0.23,
+      "verdict_in_run": "cannot",
+      "seen_in_run": "outputs/claude_all5",
+      "pair_key": "sha256:2e23e93f17530182",
+      "status": "decided",
+      "decision": "different_claim",
+      "reason": "Different findings (matcher paired by weak word overlap).",
+      "decided_by": "Alejandro",
+      "decided_on": "2026-12-08"
+    },
+    {
+      "id": "A6",
+      "paper": "05_Mathys_2019_Alzheimers_Single_Cell",
+      "expected_id": "E1",
+      "expected_paraphrase": "Single-nucleus profiles of 80,660 cells from 48 people's prefrontal cortex.",
+      "expected_acceptable": [
+        "verified",
+        "cannot"
+      ],
+      "extracted_claim_id": "C6",
+      "extracted_paraphrase": "The dataset is a resource for studying Alzheimer's biology.",
+      "extracted_page": 1,
+      "similarity": 0.13,
+      "verdict_in_run": "cannot",
+      "seen_in_run": "outputs/claude_all5_dir",
+      "pair_key": "sha256:0b5a50d5baa51b9b",
+      "status": "decided",
+      "decision": "different_claim",
+      "reason": "Different findings (matcher paired by weak word overlap).",
+      "decided_by": "Alejandro",
+      "decided_on": "2026-12-08"
+    },
+    {
+      "id": "A7",
+      "paper": "05_Mathys_2019_Alzheimers_Single_Cell",
+      "expected_id": "E3",
+      "expected_paraphrase": "Disease-associated cell subgroups held disproportionately many female cells.",
+      "expected_acceptable": [
+        "verified",
+        "cannot"
+      ],
+      "extracted_claim_id": "C4",
+      "extracted_paraphrase": "Forty distinct subpopulations, some linked to pathology, across six cell types.",
+      "extracted_page": 1,
+      "similarity": 0.22,
+      "verdict_in_run": "cannot",
+      "seen_in_run": "outputs/claude_all5_dir",
+      "pair_key": "sha256:eb262273fab4765b",
+      "status": "decided",
+      "decision": "different_claim",
+      "reason": "Different findings (matcher paired by weak word overlap).",
+      "decided_by": "Alejandro",
+      "decided_on": "2026-12-08"
+    },
+    {
+      "id": "A8",
+      "paper": "05_Mathys_2019_Alzheimers_Single_Cell",
+      "expected_id": "E4",
+      "expected_paraphrase": "Myelin-related processes were disrupted in several cell types.",
+      "expected_acceptable": [
+        "verified",
+        "cannot"
+      ],
+      "extracted_claim_id": "C4",
+      "extracted_paraphrase": "Forty distinct subpopulations, some linked to pathology, across six cell types.",
+      "extracted_page": 1,
+      "similarity": 0.23,
+      "verdict_in_run": "cannot",
+      "seen_in_run": "outputs/claude_all5_dir",
+      "pair_key": "sha256:eb262273fab4765b",
+      "status": "decided",
+      "decision": "different_claim",
+      "reason": "Different findings (matcher paired by weak word overlap).",
+      "decided_by": "Alejandro",
+      "decided_on": "2026-12-08"
+    },
+    {
+      "id": "A9",
+      "paper": "04_Parsons_2008_Glioblastoma",
+      "expected_id": "E4",
+      "expected_paraphrase": "Table 2 lists the most frequently altered genes in glioblastoma.",
+      "expected_acceptable": [
+        "verified"
+      ],
+      "extracted_claim_id": "C1",
+      "extracted_paraphrase": "Somatic IDH1 active-site mutations occurred in 12% of glioblastomas.",
+      "extracted_page": 1,
+      "similarity": 0.06,
+      "verdict_in_run": "cannot",
+      "seen_in_run": "outputs/real_20261208",
+      "pair_key": "sha256:78d92b099cc1b5a9",
+      "status": "decided",
+      "decision": "different_claim",
+      "reason": "IDH1 finding, not the Table 2 gene alteration frequencies.",
+      "decided_by": "Alejandro",
+      "decided_on": "2026-12-08"
+    },
+    {
+      "id": "A10",
+      "paper": "05_Mathys_2019_Alzheimers_Single_Cell",
+      "expected_id": "E1",
+      "expected_paraphrase": "Single-nucleus profiles of 80,660 cells from 48 people's prefrontal cortex.",
+      "expected_acceptable": [
+        "verified",
+        "cannot"
+      ],
+      "extracted_claim_id": "C5",
+      "extracted_paraphrase": "The single-cell dataset is a foundation for studying Alzheimer's mechanisms.",
+      "extracted_page": 1,
+      "similarity": 0.13,
+      "verdict_in_run": "cannot",
+      "seen_in_run": "outputs/real_20261208",
+      "pair_key": "sha256:8ccba639793f7c38",
+      "status": "decided",
+      "decision": "different_claim",
+      "reason": "Different finding (the dataset as a resource) from E1/E2.",
+      "decided_by": "Alejandro",
+      "decided_on": "2026-12-08"
+    },
+    {
+      "id": "A11",
+      "paper": "02_Cohen_2018_CancerSEEK",
+      "expected_id": "E5",
+      "expected_paraphrase": "The test is framed as enabling earlier cancer detection.",
+      "expected_acceptable": [
+        "cannot"
+      ],
+      "extracted_claim_id": "C7",
+      "extracted_paraphrase": "The test is presented as finding early cancers and their organ.",
+      "extracted_page": 1,
+      "similarity": 0.22,
+      "verdict_in_run": "cannot",
+      "seen_in_run": "outputs/regress_20261208",
+      "pair_key": "sha256:83bad5e7167d55e1",
+      "status": "decided",
+      "decision": "same_claim",
+      "reason": "Both state the test can detect relatively early cancers; same finding and population as A1.",
+      "decided_by": "Alejandro",
+      "decided_on": "2026-12-08"
+    },
+    {
+      "id": "A12",
+      "paper": "04_Parsons_2008_Glioblastoma",
+      "expected_id": "E4",
+      "expected_paraphrase": "Table 2 lists the most frequently altered genes in glioblastoma.",
+      "expected_acceptable": [
+        "verified"
+      ],
+      "extracted_claim_id": "C8",
+      "extracted_paraphrase": "IDH1-mutant tumors often carried TP53 mutations, rarely other common alterations.",
+      "extracted_page": 5,
+      "similarity": 0.15,
+      "verdict_in_run": "cannot",
+      "seen_in_run": "outputs/regress_20261208",
+      "pair_key": "sha256:84945de6d0998982",
+      "status": "decided",
+      "decision": "different_claim",
+      "reason": "IDH1 finding, not the Table 2 gene alteration frequencies.",
+      "decided_by": "Alejandro",
+      "decided_on": "2026-12-08"
+    },
+    {
+      "id": "A13",
+      "paper": "05_Mathys_2019_Alzheimers_Single_Cell",
+      "expected_id": "E1",
+      "expected_paraphrase": "Single-nucleus profiles of 80,660 cells from 48 people's prefrontal cortex.",
+      "expected_acceptable": [
+        "verified",
+        "cannot"
+      ],
+      "extracted_claim_id": "C8",
+      "extracted_paraphrase": "Distinct subpopulations, some linked to pathology, across six major cell types.",
+      "extracted_page": 1,
+      "similarity": 0.13,
+      "verdict_in_run": "cannot",
+      "seen_in_run": "outputs/regress_20261208",
+      "pair_key": "sha256:e9c35ffa463084ec",
+      "status": "decided",
+      "decision": "different_claim",
+      "reason": "Different finding (subpopulations) from E1/E2.",
+      "decided_by": "Alejandro",
+      "decided_on": "2026-12-08"
+    },
+    {
+      "id": "A14",
+      "paper": "05_Mathys_2019_Alzheimers_Single_Cell",
+      "expected_id": "E2",
+      "expected_paraphrase": "The largest disease-related changes occurred early and were cell-type specific.",
+      "expected_acceptable": [
+        "verified",
+        "cannot"
+      ],
+      "extracted_claim_id": "C6",
+      "extracted_paraphrase": "Female cells dominated pathology subgroups; responses to pathology differed by sex.",
+      "extracted_page": 1,
+      "similarity": 0.21,
+      "verdict_in_run": "cannot",
+      "seen_in_run": "outputs/regress_20261208",
+      "pair_key": "sha256:4cde5883336fc46c",
+      "status": "decided",
+      "decision": "different_claim",
+      "reason": "Different finding (sex differences) from E1/E2.",
+      "decided_by": "Alejandro",
+      "decided_on": "2026-12-08"
+    },
+    {
+      "id": "A15",
+      "paper": "02_Cohen_2018_CancerSEEK",
+      "expected_id": "E5",
+      "expected_paraphrase": "The test is framed as enabling earlier cancer detection.",
+      "expected_acceptable": [
+        "cannot"
+      ],
+      "extracted_claim_id": "C7",
+      "extracted_paraphrase": "The test identifies fairly early cancers and their organ of origin.",
+      "extracted_page": 1,
+      "similarity": 0.2,
+      "verdict_in_run": "cannot",
+      "seen_in_run": "outputs/final_claude_20261208",
+      "pair_key": "sha256:eac6ee4487e1172e",
+      "status": "decided",
+      "decision": "same_claim",
+      "reason": "Same as A1/A11: the test can identify relatively early cancers.",
+      "decided_by": "Alejandro",
+      "decided_on": "2026-12-08"
+    },
+    {
+      "id": "A16",
+      "paper": "04_Parsons_2008_Glioblastoma",
+      "expected_id": "E4",
+      "expected_paraphrase": "Table 2 lists the most frequently altered genes in glioblastoma.",
+      "expected_acceptable": [
+        "verified"
+      ],
+      "extracted_claim_id": "C1",
+      "extracted_paraphrase": "Combined analysis of 22 glioblastomas revealed genes not previously linked.",
+      "extracted_page": 1,
+      "similarity": 0.1,
+      "verdict_in_run": "cannot",
+      "seen_in_run": "outputs/final_claude_20261208",
+      "pair_key": "sha256:19851e867c2a0ce5",
+      "status": "decided",
+      "decision": "different_claim",
+      "reason": "Different finding (genes identified) from the Table 2 alteration frequencies.",
+      "decided_by": "Alejandro",
+      "decided_on": "2026-12-08"
+    },
+    {
+      "id": "A17",
+      "paper": "05_Mathys_2019_Alzheimers_Single_Cell",
+      "expected_id": "E1",
+      "expected_paraphrase": "Single-nucleus profiles of 80,660 cells from 48 people's prefrontal cortex.",
+      "expected_acceptable": [
+        "verified",
+        "cannot"
+      ],
+      "extracted_claim_id": "C4",
+      "extracted_paraphrase": "Many pathology-linked subpopulations held disproportionately many female cells.",
+      "extracted_page": 5,
+      "similarity": 0.11,
+      "verdict_in_run": "cannot",
+      "seen_in_run": "outputs/final_claude_20261208",
+      "pair_key": "sha256:969557ef4284999b",
+      "status": "decided",
+      "decision": "different_claim",
+      "reason": "Different finding (female cells overrepresented) from E1.",
+      "decided_by": "Alejandro",
+      "decided_on": "2026-12-08"
+    },
+    {
+      "id": "A18",
+      "paper": "05_Mathys_2019_Alzheimers_Single_Cell",
+      "expected_id": "E2",
+      "expected_paraphrase": "The largest disease-related changes occurred early and were cell-type specific.",
+      "expected_acceptable": [
+        "verified",
+        "cannot"
+      ],
+      "extracted_claim_id": "C3",
+      "extracted_paraphrase": "Biggest changes arise early and cell-specific; late changes are shared stress responses.",
+      "extracted_page": 5,
+      "similarity": 0.21,
+      "verdict_in_run": "cannot",
+      "seen_in_run": "outputs/final_claude_20261208",
+      "pair_key": "sha256:2abb3a31ff2636b8",
+      "status": "decided",
+      "decision": "same_claim",
+      "reason": "Strongest disease-associated changes early and cell-type specific = E2.",
+      "decided_by": "Alejandro",
+      "decided_on": "2026-12-08"
+    }
+  ]
+}
