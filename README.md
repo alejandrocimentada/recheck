@@ -1,5 +1,3 @@
-English · [Español](README.es.md)
-
 # Recheck
 
 **Every verdict shows its work.**
